@@ -12,3 +12,8 @@ env/
 
 # IDE
 .vscode/
+
+# Données et exports (régénérés par les notebooks ou le script de téléchargement)
+data/*.csv
+data/*.xlsx
+data/*.zip
