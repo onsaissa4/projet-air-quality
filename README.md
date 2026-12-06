@@ -26,12 +26,15 @@ py -m venv .venv
 .venv\\Scripts\\activate
 pip install -r requirements.txt
 python scripts/download\_data.py
+cd notebooks
 jupyter lab
 ```
 
 ## 5\. Ordre d'exécution
 
 Pour chaque notebook : *Restart Kernel and Run All*, dans cet ordre.
+
+Lancez Jupyter depuis `notebooks/` (comme dans la commande d'installation ci-dessus) afin que les chemins relatifs `../data/` pointent vers le dossier `data/` du projet.
 
 1. `01\_data\_prep.ipynb` : nettoyage, exploration, découpage chronologique
 2. `02\_kmeans.ipynb` : K-Means et métriques de clustering
