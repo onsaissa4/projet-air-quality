@@ -1,0 +1,935 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[a4paper,margin=2.6cm,headheight=22pt,headsep=0.55cm,footskip=1.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{booktabs,tabularx,array,enumitem,titlesec,fancyhdr,caption,xcolor,float}
+\usepackage{hyperref}
+\definecolor{PrismNavy}{HTML}{102A43}
+\definecolor{PrismBlue}{HTML}{176B87}
+\definecolor{PrismTeal}{HTML}{27A6A1}
+\definecolor{PrismPale}{HTML}{EAF3F5}
+\definecolor{PrismGray}{HTML}{64748B}
+\definecolor{PrismLine}{HTML}{D7E2E8}
+
+\hypersetup{
+  colorlinks=true,linkcolor=PrismBlue,citecolor=PrismBlue,urlcolor=PrismTeal,
+    pdftitle={Estimation de la qualité de l'air et profilage de la pollution},
+      pdfauthor={Ons AISSA et Ranime GHARBI},pdfsubject={Rapport de projet universitaire}
+      }
+      \setlength{\parindent}{0pt}
+      \setlength{\parskip}{0.55em}
+      \setcounter{secnumdepth}{3}
+      \setcounter{tocdepth}{2}
+      \numberwithin{equation}{chapter}
+      \captionsetup{font=small,labelfont={bf,color=PrismBlue},labelsep=period}
+      \renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+      \renewcommand{\thetable}{\thechapter.\arabic{table}}
+      \renewcommand{\chaptername}{Chapitre}
+      \renewcommand{\contentsname}{Table des matières}
+      \renewcommand{\listfigurename}{Liste des figures}
+      \renewcommand{\listtablename}{Liste des tableaux}
+      \renewcommand{\bibname}{Références}
+      \addto\captionsfrench{\renewcommand{\bibname}{Références}}
+
+      \titleformat{\chapter}[display]
+        {\normalfont\bfseries\color{PrismNavy}}
+          {\filleft\small\chaptername\enspace\thechapter}
+            {0.7ex}{\titlerule\vspace{1.2ex}\LARGE}[\vspace{0.8ex}\titlerule]
+            \titleformat{\section}{\Large\bfseries\color{PrismBlue}}{\thesection}{0.8em}{}
+            \titleformat{\subsection}{\large\bfseries\color{PrismNavy}}{\thesubsection}{0.8em}{}
+            \titleformat{\subsubsection}{\normalsize\bfseries\color{PrismGray}}{\thesubsubsection}{0.8em}{}
+
+            \pagestyle{fancy}
+            \fancyhf{}
+            \fancyhead[L]{\small\nouppercase{\leftmark}}
+            \fancyhead[R]{\small\color{PrismGray}Qualité de l'air \textbar\ Machine Learning}
+            \fancyfoot[R]{\small\thepage}
+            \renewcommand{\headrulewidth}{0.4pt}
+            \renewcommand{\footrulewidth}{0pt}
+            \renewcommand{\headrule}{\hbox to\headwidth{\color{PrismLine}\leaders\hrule height \headrulewidth\hfill}}
+            \fancypagestyle{plain}{%
+              \fancyhf{}
+                \fancyhead[R]{\small\color{PrismGray}Qualité de l'air \textbar\ Machine Learning}
+                  \fancyfoot[R]{\small\thepage}
+                    \renewcommand{\headrulewidth}{0.4pt}
+                      \renewcommand{\footrulewidth}{0pt}
+                      }
+
+                      \newcommand{\placeholder}[1]{%
+                        \par\smallskip\noindent\colorbox{PrismPale}{%
+                            \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+                                  \textcolor{PrismBlue}{\textbf{À compléter :}} #1}}\par\smallskip}
+                                  \newcommand{\logoplaceholder}[1]{%
+                                    \fbox{\parbox[c][1.15cm][c]{3.0cm}{\centering\scriptsize Logo\par #1}}}
+                                    \newcommand{\imageplaceholder}[2]{%
+                                      \IfFileExists{figures/#1.png}%
+                                          {\includegraphics[width=0.8\linewidth]{figures/#1.png}}%
+                                              {\fcolorbox{PrismLine}{PrismPale}{%
+                                                    \parbox[c][3.6cm][c]{0.76\linewidth}{%
+                                                            \centering\small\textcolor{PrismBlue}{Image à insérer : #2}}}}}
+                                                            \newcommand{\coverfield}[2]{%
+                                                              \noindent
+                                                                \begin{minipage}[t]{0.40\linewidth}
+                                                                    \vspace{0pt}
+                                                                        {\normalsize\bfseries\color{PrismBlue}#1}
+                                                                          \end{minipage}\hspace{0.10\linewidth}
+                                                                            \begin{minipage}[t]{0.46\linewidth}
+                                                                                \vspace{0pt}
+                                                                                    {\normalsize\bfseries\color{PrismNavy}#2}
+                                                                                      \end{minipage}\par\vspace{0.18cm}}
+
+                                                                                      \begin{document}
+
+                                                                                      % Couverture
+                                                                                      \pagecolor{PrismPale!50}
+                                                                                      \pagenumbering{gobble}
+                                                                                      \thispagestyle{empty}
+                                                                                      \begin{tikzpicture}[remember picture,overlay]
+                                                                                        \shade[shading=radial,inner color=PrismTeal!24,outer color=PrismPale!50]
+                                                                                            ([xshift=-0.4cm,yshift=-0.7cm]current page.north west) circle (8.5cm);
+                                                                                              \shade[shading=radial,inner color=PrismBlue!20,outer color=PrismPale!50]
+                                                                                                  ([xshift=0.7cm,yshift=0.6cm]current page.south east) circle (8cm);
+                                                                                                    \fill[PrismTeal!10]
+                                                                                                        (current page.south west)
+                                                                                                            -- ([yshift=4.2cm]current page.south west)
+                                                                                                                .. controls ([xshift=5cm,yshift=1.3cm]current page.south west)
+                                                                                                                       and ([xshift=-5cm,yshift=2.5cm]current page.south east)
+                                                                                                                           .. ([yshift=3.5cm]current page.south east)
+                                                                                                                               -- (current page.south east) -- cycle;
+                                                                                                                                 \shade[top color=white,bottom color=PrismPale!50]
+                                                                                                                                     ([xshift=0.62cm,yshift=-0.62cm]current page.north west)
+                                                                                                                                         rectangle ([xshift=-0.62cm,yshift=-10cm]current page.north east);
+                                                                                                                                           \draw[PrismLine,line width=0.8pt,rounded corners=10pt]
+                                                                                                                                               ([xshift=0.6cm,yshift=-0.6cm]current page.north west)
+                                                                                                                                                   rectangle ([xshift=-0.6cm,yshift=0.6cm]current page.south east);
+                                                                                                                                                     \draw[PrismTeal,line width=2pt]
+                                                                                                                                                         ([xshift=1.1cm,yshift=-0.6cm]current page.north west) --
+                                                                                                                                                             ([xshift=3.1cm,yshift=-0.6cm]current page.north west);
+                                                                                                                                                             \end{tikzpicture}
+
+                                                                                                                                                             \begin{center}
+                                                                                                                                                               \begin{minipage}[c]{0.25\textwidth}
+                                                                                                                                                                   \centering
+                                                                                                                                                                       \IfFileExists{figures/university_logo.png}
+                                                                                                                                                                             {\includegraphics[width=4.4cm,height=3.5cm,keepaspectratio,trim=273bp 124bp 272bp 120bp,clip]{figures/university_logo.png}}
+                                                                                                                                                                                   {\logoplaceholder{Université}}
+                                                                                                                                                                                     \end{minipage}\hfill
+                                                                                                                                                                                       \begin{minipage}[c]{0.45\textwidth}
+                                                                                                                                                                                           \centering
+                                                                                                                                                                                               {\small\bfseries\color{PrismNavy}RÉPUBLIQUE TUNISIENNE\par}
+                                                                                                                                                                                                   \vspace{0.12cm}
+                                                                                                                                                                                                       {\scriptsize Ministère de l'Enseignement supérieur et de la Recherche scientifique\par}
+                                                                                                                                                                                                           \vspace{0.15cm}
+                                                                                                                                                                                                               {\small\bfseries Université de Tunis El Manar\par}
+                                                                                                                                                                                                                   {\small Faculté des Sciences de Tunis}
+                                                                                                                                                                                                                     \end{minipage}\hfill
+                                                                                                                                                                                                                       \begin{minipage}[c]{0.23\textwidth}
+                                                                                                                                                                                                                           \centering
+                                                                                                                                                                                                                               \IfFileExists{figures/faculty_logo.png}
+                                                                                                                                                                                                                                     {\includegraphics[width=0.9\linewidth,height=2.1cm,keepaspectratio]{figures/faculty_logo.png}}
+                                                                                                                                                                                                                                           {\logoplaceholder{Faculté}}
+                                                                                                                                                                                                                                             \end{minipage}
+
+                                                                                                                                                                                                                                               \vspace{0.45cm}
+                                                                                                                                                                                                                                                 {\color{PrismLine}\rule{\textwidth}{0.8pt}}\\[0.38cm]
+                                                                                                                                                                                                                                                   {\small\bfseries\color{PrismTeal}PROJET DE MACHINE LEARNING\par}
+                                                                                                                                                                                                                                                     \vspace{0.16cm}
+                                                                                                                                                                                                                                                       \begin{tikzpicture}
+                                                                                                                                                                                                                                                           \node[draw=PrismLine,fill=white,fill opacity=0.72,text opacity=1,
+                                                                                                                                                                                                                                                                 rounded corners=10pt,line width=0.7pt,inner xsep=18pt,inner ysep=14pt] {
+                                                                                                                                                                                                                                                                       \begin{minipage}{0.84\textwidth}
+                                                                                                                                                                                                                                                                               \centering
+                                                                                                                                                                                                                                                                                       {\Huge\bfseries\color{PrismNavy}Estimation de la qualité de l'air\par}
+                                                                                                                                                                                                                                                                                               \vspace{0.08cm}
+                                                                                                                                                                                                                                                                                                       {\Huge\bfseries\color{PrismBlue}et profilage de la pollution\par}
+                                                                                                                                                                                                                                                                                                             \end{minipage}
+                                                                                                                                                                                                                                                                                                                 };
+                                                                                                                                                                                                                                                                                                                   \end{tikzpicture}
+
+                                                                                                                                                                                                                                                                                                                     \vspace{0.24cm}
+                                                                                                                                                                                                                                                                                                                       {\large\bfseries\color{PrismBlue}
+                                                                                                                                                                                                                                                                                                                           \textcolor{PrismTeal}{\rule[0.4ex]{1.1cm}{1.2pt}}\hspace{0.35cm}
+                                                                                                                                                                                                                                                                                                                               RAPPORT DE PROJET UNIVERSITAIRE\hspace{0.35cm}
+                                                                                                                                                                                                                                                                                                                                   \textcolor{PrismTeal}{\rule[0.4ex]{1.1cm}{1.2pt}}}
+
+                                                                                                                                                                                                                                                                                                                                     \vspace{0.42cm}
+                                                                                                                                                                                                                                                                                                                                       \begin{tikzpicture}   \begin{scope}     \clip[rounded corners=12pt] (0,0) rectangle (\textwidth, 6.0cm);     \node[inner sep=0pt] at (\textwidth/2, 3.0cm) {\includegraphics[width=\textwidth]{figures/air_pollution_city_traffic.png}};   \end{scope}   \draw[PrismLine,line width=0.8pt,rounded corners=12pt] (0,0) rectangle (\textwidth, 6.0cm); \end{tikzpicture}
+                                                                                                                                                                                                                                                                                                                                                 \end{center}
+
+                                                                                                                                                                                                                                                                                                                                                 \vfill
+                                                                                                                                                                                                                                                                                                                                                 \begin{center}
+                                                                                                                                                                                                                                                                                                                                                 \begin{minipage}{0.90\textwidth}
+                                                                                                                                                                                                                                                                                                                                                   \coverfield{Équipe}{Ons AISSA et Ranime GHARBI}
+                                                                                                                                                                                                                                                                                                                                                     \coverfield{Professeure enseignante encadrante}{Dr. Houda ALAYA}
+                                                                                                                                                                                                                                                                                                                                                       \coverfield{Niveau universitaire}{2\textsuperscript{e} année du cycle ingénieur en Data Science (IDS4)}
+                                                                                                                                                                                                                                                                                                                                                         \coverfield{Année universitaire}{2026--2027}
+                                                                                                                                                                                                                                                                                                                                                         \end{minipage}
+                                                                                                                                                                                                                                                                                                                                                         \end{center}
+                                                                                                                                                                                                                                                                                                                                                         \vspace{0.25cm}
+
+                                                                                                                                                                                                                                                                                                                                                         \clearpage
+                                                                                                                                                                                                                                                                                                                                                         \nopagecolor
+                                                                                                                                                                                                                                                                                                                                                         \pagenumbering{roman}
+                                                                                                                                                                                                                                                                                                                                                         \setcounter{page}{1}
+
+                                                                                                                                                                                                                                                                                                                                                         % Pages préliminaires
+                                                                                                                                                                                                                                                                                                                                                         \chapter*{Résumé}
+                                                                                                                                                                                                                                                                                                                                                         \addcontentsline{toc}{chapter}{Résumé}
+                                                                                                                                                                                                                                                                                                                                                         Les analyseurs de référence de la qualité de l'air sont coûteux, et des capteurs à bas coût pourraient les compléter, mais leur réponse est indirecte et sujette à la dérive. Ce projet étudie, sur le jeu public UCI Air Quality (une station routière italienne, mars 2004 à avril 2005), dans quelles situations de pollution on peut se fier à des estimations de benzène issues de capteurs.
+
+Nous comparons deux baselines (moyenne, régression linéaire) et cinq modèles de régression (Decision Tree, KNN, SVR, Random Forest, XGBoost) sur un découpage strictement chronologique en train, validation et test, avec un réglage par validation croisée temporelle sur le train uniquement. Le capteur \texttt{PT08.S2(NMHC)}, quasi identique à la cible, est écarté de la comparaison pour éviter une fuite de données. Un clustering K-Means ($K=2$), appris sans la cible à partir de CO, NOx et NO$_2$, distingue des situations de pollution faible et élevée, puis sert d'outil de diagnostic pour analyser a posteriori la distribution des erreurs.
+
+Sur le jeu de test, KNN ($R^2 = 0{,}864$) et XGBoost ($R^2 = 0{,}857$, MAE $= 1{,}58~\mu$g/m$^3$) sont les plus performants, XGBoost étant environ vingt fois plus rapide en prédiction que KNN. Les grosses erreurs absolues se concentrent dans les épisodes de forte pollution, tandis que l'erreur relative est plus élevée quand l'air est peu pollué. Une ablation montre que le retrait de la variable \texttt{Mois} améliore SVR mais dégrade KNN et XGBoost. Les limites principales sont l'usage d'une seule année et d'une seule station, et un jeu de test utilisé deux fois.
+
+\medskip
+\noindent\textbf{Mots-clés :} qualité de l'air, benzène, capteurs à bas coût, apprentissage supervisé, régression, K-Means, validation chronologique, fuite de données.
+
+                                                                                                                                                                                                                                                                                                                                                         \tableofcontents
+                                                                                                                                                                                                                                                                                                                                                         \listoftables
+                                                                                                                                                                                                                                                                                                                                                         \listoffigures
+
+                                                                                                                                                                                                                                                                                                                                                         % Corps du rapport
+                                                                                                                                                                                                                                                                                                                                                         \clearpage
+                                                                                                                                                                                                                                                                                                                                                         \pagenumbering{arabic}
+                                                                                                                                                                                                                                                                                                                                                         \setcounter{page}{1}
+
+                                                                                                                                                                                                                                                                                                                                                         \chapter{Introduction et problématique}
+                                                                                                                                                                                                                                                                                                                                                        \section{Contexte et motivation}
+La qualité de l'air est un enjeu de santé publique et d'environnement. Dans une zone urbaine, le trafic routier, le chauffage et les activités industrielles rejettent en continu des gaz dont la composition évolue au cours de la journée. Suivre cette évolution suppose de mesurer, heure après heure, la concentration des polluants présents dans l'air ambiant.
+
+Ces concentrations importent parce que les polluants n'ont ni les mêmes effets ni la même gravité. Le monoxyde de carbone, les oxydes d'azote, le benzène ou les hydrocarbures n'agissent pas de la même manière sur la santé humaine et sur l'environnement. Connaître leurs niveaux permet aux agences environnementales et aux autorités publiques d'évaluer la situation, de la comparer aux normes de sécurité en vigueur, de repérer les périodes potentiellement dangereuses et de fonder leurs décisions sur des mesures plutôt que sur des impressions.
+
+Pour cela, les villes s'appuient aujourd'hui sur des analyseurs de référence. Ce sont des instruments spécialisés, étalonnés et contrôlés, qui mesurent la concentration d'un polluant donné et fournissent des séries horaires fiables. Ils constituent la source de mesure à laquelle les autres moyens sont comparés. La figure~\ref{fig:analyseur-reference} en montre un exemple.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\linewidth]{figures/analyseur_reference.png}
+  \caption{Exemple d'analyseur de référence (Thermo Scientific 42i). Source : \href{https://belba.biz/technical-sales/thermo-fisher-scientific/thermo-scientific-air-quality-instruments/}{belba.biz}.}
+  \label{fig:analyseur-reference}
+\end{figure}
+                                                                                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                    \newpage % À supprimer si tu utilises la solution 2
+\section{Problématique et question de recherche}
+
+\subsection{Problème 1 : surveiller à moindre coût}
+Les analyseurs de référence sont coûteux et difficiles à installer en de nombreux lieux. Les capteurs à oxyde métallique, moins chers et plus compacts, sont une alternative \cite{ref1,ref2,ref5}. Leur réponse est cependant indirecte et limitée de trois façons \cite{ref1,ref2} :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item Sensibilité croisée : le capteur réagit aussi à d'autres gaz que sa cible ;
+  \item Dérive du capteur : sa réponse change avec le temps ;
+  \item Dérive conceptuelle : la relation entre sa réponse et la concentration réelle évolue.
+\end{itemize}
+Notre idée est d'étudier un site unique où un analyseur et des capteurs fonctionnent côte à côte, pour mesurer jusqu'où les capteurs approchent l'analyseur. Un jeu de données public enregistré sur un tel site existe \cite{ref1}. Si les capteurs suffisent, la démarche pourrait être étendue à d'autres lieux (perspective, non testée ici). La figure~\ref{fig:probleme-cout} illustre ce premier problème.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/probleme1.png}
+  \caption{Exemple de capteur à bas coût pour la surveillance de l'air extérieur (Clarity Node-S). Source : \href{https://www.clarity.io/products/clarity-node-s}{clarity.io}.}
+  \label{fig:probleme-cout}
+\end{figure}
+
+\subsection{Problème 2 : savoir quand se fier aux capteurs}
+Les observations d'une station de surveillance sont potentiellement hétérogènes : un pic de trafic en semaine ne présente pas nécessairement les mêmes caractéristiques qu'une nuit calme du week-end. Évaluer un modèle par une erreur globale risque alors de masquer cette variabilité. Pour déterminer dans quelles conditions on peut réellement se fier aux capteurs, il est nécessaire d'analyser les erreurs au sein de situations homogènes.
+
+Or, en l'absence d'étiquettes décrivant ces situations, il n'est pas possible de les distinguer a priori. C'est ici que le problème de clustering apparaît : il s'agit de partitionner ces heures en groupes (clusters) partageant des profils de pollution similaires, sans connaissance préalable de leur classe. L'analyse des erreurs de prédiction pourra ensuite être menée a posteriori au sein de chaque profil.
+
+
+\subsection{Question de recherche}
+La démarche globale de ce projet se résume en une interrogation centrale. Celle-ci guide le choix des méthodes d'apprentissage et l'interprétation des résultats.
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}
+  % L'encadré de fond avec des bords arrondis
+  \node[
+    draw=PrismLine,
+    fill=PrismPale,
+    rounded corners=10pt,
+    line width=1pt,
+    inner xsep=15pt,
+    inner ysep=20pt,
+    text width=0.85\textwidth
+  ] (box) {
+    \begin{minipage}{0.85\textwidth}
+      \centering
+      \raisebox{-0.3em}{\Huge\color{PrismTeal}\textbf{«}} 
+      \hspace{0.4cm}
+      {\large\itshape\color{PrismNavy}Dans quelles situations de pollution peut-on se fier aux estimations faites à partir de capteurs à bas coût ?}
+      \hspace{0.4cm} 
+      \raisebox{-0.3em}{\Huge\color{PrismTeal}\textbf{»}}
+    \end{minipage}
+  };
+  % La barre verticale décorative sur le côté gauche
+  \draw[PrismTeal, line width=5pt, line cap=round] 
+    ([xshift=3pt]box.north west) -- ([xshift=3pt]box.south west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+
+Cette question articule les deux problématiques précédentes : elle exige d'abord de construire un modèle d'estimation (supervisé), puis de regrouper les situations de pollution (non supervisé) pour évaluer ce modèle de manière contextuelle.
+                                                                                                                                                                                                                                                                 \chapter{État de l'art et positionnement}
+
+\section{Solutions existantes pour l'estimation par capteurs}
+La mesure de la qualité de l'air par des capteurs à bas coût nécessite une étape de calibration pour transformer un signal électrique en concentration de polluant. Cette tâche est traitée dans la littérature comme un problème de machine learning \cite{ref2,ref3,ref5}. Le tableau~\ref{tab:etudes-estimation} compare trois études majeures sur le sujet, en détaillant leurs protocoles et résultats.
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison de trois études sur l'estimation ou la prévision de la qualité de l'air.}
+  \label{tab:etudes-estimation}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.4} % Aère le tableau verticalement
+  % Largeurs ajustées : moins de place pour les colonnes fixes, plus pour la dernière (X)
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}X@{}}
+    \toprule
+    \textbf{Travail} & \textbf{Cible} & \textbf{Découpage} & \textbf{Métriques} & \textbf{Performances / Résultats} \\
+    \midrule
+    De Vito et al. 2008 \cite{ref2} & Benzène & Calibration sur quelques jours ; évaluation sur 13 mois. & Erreur de prédiction & Calibration stable > 6 mois, puis dégradation saisonnière (surtout à faibles concentrations). \\
+    \midrule
+    De Vito et al. 2017 \cite{ref4} (UCI) & CO & Chronologique ; entraînement de 24 à 504 h. & MAE & Meilleur GPR à 0,47 mg/m$^3$ (MAE relative 3,9\%), SVR proche. Pas de gain des modèles dynamiques sur les moyennes horaires pour ce jeu. \\
+    \midrule
+    Sang et al. 2026 \cite{ref9} & CO, NOx, NO2, C6H6 & Chronologique 70/10/20 ; statistiques apprises sur le train. & MAE, RMSE, MAPE, R$^2$ & Moyenne sur les 4 polluants à 1 pas : MAE 8,04 ; RMSE 12,72 ; R$^2$ 0,956. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ces travaux démontrent la faisabilité de l'estimation par apprentissage supervisé, mais présentent des limites pour notre contexte :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item De Vito et al. \cite{ref2} n'emploient qu'un seul type de modèle pour une cible unique.
+  \item De Vito et al. \cite{ref4} évaluent plusieurs algorithmes, mais n'intègrent pas les méthodes d'ensemble (Random Forest, XGBoost).
+  \item Sang et al. \cite{ref9} traitent de la prévision temporelle (prédire l'heure suivante) et non de l'estimation à la même heure.
+  \item La dérive des capteurs observée par De Vito et al. \cite{ref2} impose une évaluation chronologique stricte.
+\end{itemize}
+
+\section{Approches de clustering pour l'analyse des situations}
+Pour analyser la variabilité de la pollution, la littérature s'appuie sur des méthodes d'apprentissage non supervisé. Le clustering regroupe les heures de mesure similaires sans utiliser d'étiquettes. Le tableau~\ref{tab:etudes-clustering} présente quatre travaux appliquant ces méthodes.
+
+\begin{table}[H]
+  \centering
+  \caption{Travaux de clustering appliqué à la pollution.}
+  \label{tab:etudes-clustering}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.4} % Aère le tableau
+  % Largeurs ajustées pour laisser respirer la dernière colonne
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}X@{}}
+    \toprule
+    \textbf{Étude} & \textbf{Cible / Données} & \textbf{Protocole / Méthode} & \textbf{Métriques} & \textbf{Performances / Résultats} \\
+    \midrule
+    Austin et al. 2012 \cite{ref10} & Boston, multipolluants (6 ans, quotidien) & K-Means ; choix de K par Davies--Bouldin & Davies--Bouldin & Profils multipolluants identifiés et interprétés avec la météo. \\
+    \midrule
+    Mohd Shafie et al. 2026 \cite{ref11} & PM10, PM2,5, CO, NO2 (Malaisie) & K-Means & Non précisé & Régimes de pollution distincts identifiés, avec une forte concentration en zones urbanisées. \\
+    \midrule
+    Poositaporn et al. 2025 \cite{ref12} & Données de pollution de l'air & K-Means + mesure de similarité & Non précisé & Prédiction du motif de pollution du lendemain (15 combinaisons testées). \\
+    \midrule
+    Macías-Hernández et al. 2025 \cite{ref13} & Air intérieur (campus, Mexique) & K-Means vs DBSCAN vs Hiérarchique & Davies--Bouldin, silhouette & Comparaison des méthodes de clustering appliquées à l'air intérieur. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ces études valident l'usage du clustering pour segmenter des données environnementales, mais partagent une limite structurelle :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item Elles utilisent le clustering comme une fin en soi (décrire l'état de l'air ou anticiper un motif).
+  \item Aucune ne s'en sert comme d'un outil pour évaluer les performances d'un modèle supervisé.
+\end{itemize}
+
+\section{Positionnement et valeur ajoutée du projet}
+La littérature traite séparément l'estimation des concentrations (section 2.1) et la segmentation des situations de pollution (section 2.2). Le projet se situe à l'intersection de ces deux axes, avec une différence fondamentale dans la finalité du clustering. 
+
+Dans les travaux connexes, le clustering est utilisé de manière descriptive (pour caractériser des régimes de pollution) ou prédictive (pour anticiper un motif futur). Dans notre projet, le clustering devient un outil diagnostique. L'objectif est de comparer rigoureusement cinq modèles supervisés sur une même partition chronologique, puis d'utiliser les clusters identifiés par K-Means pour analyser \emph{a posteriori} la distribution des erreurs. 
+
+Le K-Means est entraîné exclusivement sur les profils de pollution (CO, NOx, NO$_2$). Les erreurs de prédiction des modèles supervisés sont ensuite rattachées aux clusters pour déterminer dans quelles situations (air peu ou très pollué) les capteurs sont fiables. Le tableau~\ref{tab:contributions} formalise cette démarche.
+
+\begin{table}[H]
+  \centering
+  \caption{Objectifs, raisons et contributions du projet.}
+  \label{tab:contributions}
+  \small
+  \renewcommand{\arraystretch}{1.4} % Aère le tableau
+  % Largeurs ajustées pour la dernière colonne
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}X@{}}
+    \toprule
+    \textbf{Objectif} & \textbf{Pourquoi} & \textbf{Contribution} \\
+    \midrule
+    Estimer le benzène à partir des capteurs & Savoir si des capteurs peuvent approcher l'analyseur & Estimation à l'heure $t$, sans mesure de l'analyseur en entrée \\
+    \midrule
+    Comparer cinq modèles et deux baselines & Les études retenues n'emploient ni les mêmes modèles ni les mêmes protocoles & Comparaison équitable sur les mêmes partitions chronologiques \\
+    \midrule
+    Regrouper les situations de pollution (K-Means) & Décrire les situations sans étiquetage manuel & Profils de pollution (K=2) basés sur CO, NOx, NO2 \\
+    \midrule
+    Analyser les erreurs par profil & Savoir dans quelles situations se fier aux capteurs & Réponse à la question de recherche (clustering diagnostique) \\
+    \midrule
+    Expériences d'ablation & Évaluer la contribution de variables spécifiques & Test d'exclusion de PT08.S2 et retrait de la variable Mois \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La figure~\ref{fig:demarche} illustre l'enchaînement global de cette démarche.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      boite/.style={draw=PrismBlue,fill=PrismPale,rounded corners=4pt,align=center,inner sep=6pt,font=\scriptsize,text=PrismNavy},
+      flux/.style={-{Latex[length=2mm]},draw=PrismTeal,line width=1pt}
+    ]
+    \node[boite,text width=3.0cm] (donnees) at (-5,0) {Données UCI};
+    \node[boite,text width=3.8cm] (nettoyage) at (0,0) {Nettoyage et exploration\\$-200 \to$ valeur manquante\\analyse exploratoire};
+    \node[boite,text width=3.4cm] (split) at (5,0) {Découpage chronologique\\train / validation / test};
+    \draw[flux] (donnees) -- (nettoyage);
+    \draw[flux] (nettoyage) -- (split);
+    \node[boite,text width=4.8cm,minimum height=1.25cm] (regression) at (-3,-2.0) {\textbf{A — Régression}\\2 baselines + 5 modèles\\MAE, RMSE, $R^2$};
+    \node[boite,text width=4.8cm,minimum height=1.25cm] (clustering) at (3,-2.0) {\textbf{B — K-Means}\\CO(GT), NOx(GT), NO2(GT)\\Silhouette, Davies--Bouldin, stabilité};
+    \draw[flux] (split.south) -- ++(0,-0.35) -| (regression.north);
+    \draw[flux] (split.south) -- ++(0,-0.35) -| (clustering.north);
+    \node[boite,text width=5.0cm] (erreurs) at (0,-4.2) {Erreurs par cluster\\Question de recherche};
+    \draw[flux] (regression.south) -- ++(0,-0.35) -| (erreurs.north);
+    \draw[flux] (clustering.south) -- ++(0,-0.35) -| (erreurs.north);
+  \end{tikzpicture}
+  \caption{Vue d'ensemble de la démarche du projet.}
+  \label{fig:demarche}
+\end{figure}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \chapter{Jeu de données et méthodologie}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \section{Présentation du jeu de données UCI Air Quality}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \label{sec:donnees-uci}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Le jeu Air Quality, déposé par S. Vito sur le dépôt UCI \cite{ref1}, provient du travail de De Vito et al. \cite{ref2}. Un dispositif multicapteur était installé au bord d'une route, dans une zone très polluée d'une ville italienne, à côté d'un analyseur de référence certifié. La fiche annonce 9\,358 moyennes horaires de cinq capteurs à oxyde métallique, enregistrées de mars 2004 à février 2005, pour 15 variables. Les valeurs manquantes sont codées $-200$. Elle signale des sensibilités croisées et des dérives de capteur et de concept.
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Le tableau~\ref{tab:variables-uci} présente les variables décrites dans la fiche UCI.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \begin{table}[H]
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \centering
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \caption{Variables du jeu de données selon la fiche UCI.}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \label{tab:variables-uci}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \scriptsize
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \setlength{\tabcolsep}{4pt}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \renewcommand{\arraystretch}{1.1}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}X@{}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \toprule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \textbf{Variable} & \textbf{Unité} & \textbf{Matériau ou cible nominale} \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \midrule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \multicolumn{3}{@{}l}{\textbf{Date/Heure}} \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Date & -- & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Time & -- & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \midrule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \multicolumn{3}{@{}l}{\textbf{Références (GT)}} \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   CO(GT) & mg/m$^3$ & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       NMHC(GT) & µg/m$^3$ & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           C6H6(GT) & µg/m$^3$ & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               NOx(GT) & ppb & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   NO2(GT) & µg/m$^3$ & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \midrule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \multicolumn{3}{@{}l}{\textbf{Capteurs (PT08)}} \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               PT08.S1(CO) & Signal du capteur & Oxyde d'étain ; cible nominale CO \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   PT08.S2(NMHC) & Signal du capteur & Dioxyde de titane ; cible nominale NMHC \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       PT08.S3(NOx) & Signal du capteur & Oxyde de tungstène ; cible nominale NOx \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           PT08.S4(NO2) & Signal du capteur & Oxyde de tungstène ; cible nominale NO2 \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               PT08.S5(O3) & Signal du capteur & Oxyde d'indium ; cible nominale O3 \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \midrule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \multicolumn{3}{@{}l}{\textbf{Météo}} \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           T & °C & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               RH & \% & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   AH & Unité non précisée par la fiche UCI & -- \\
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \bottomrule
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \end{tabularx}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \vspace{1pt}\par\noindent{\scriptsize Source : \cite{ref1}.}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \end{table}
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Le jeu est sous licence CC BY 4.0 : partage et adaptation autorisés avec citation de la source. La fiche le réserve en outre à la recherche et exclut l'usage commercial \cite{ref1}. Les données viennent d'une seule station et couvrent environ une année : elles ne permettent pas, à elles seules, de généraliser à d'autres sites. Leur contenu réel (effectifs, période exacte, valeurs manquantes) est examiné plus loin dans ce chapitre.
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \section{Nettoyage et analyse exploratoire (EDA)}
+
+\subsection{Nettoyage initial et dimensions réelles}
+Bien que la fiche UCI annonce 9\,358 observations, le fichier brut extrait du dépôt en contient en réalité 9\,471, réparties sur 17 colonnes. L'inspection révèle la présence de 114 lignes entièrement vides et de deux colonnes vides. La figure~\ref{fig:workflow-nettoyage} résume les étapes de ce nettoyage initial.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      boite/.style={draw=PrismBlue,fill=PrismPale,rounded corners=4pt,align=center,inner sep=7pt,font=\small,text=PrismNavy},
+      flux/.style={-{Latex[length=2mm]},draw=PrismTeal,line width=1.2pt}
+    ]
+    \node[boite,text width=3.2cm] (brut) at (-4.5,0) {\textbf{Fichier brut}\\9\,471 lignes\\17 colonnes};
+    \node[boite,text width=4.2cm] (filtre) at (0,0) {\textbf{Suppression}\\114 lignes vides\\2 colonnes vides};
+    \node[boite,text width=3.8cm] (clean) at (4.5,0) {\textbf{Jeu nettoyé}\\9\,357 lignes\\15 colonnes};
+    \draw[flux] (brut) -- (filtre);
+    \draw[flux] (filtre) -- (clean);
+  \end{tikzpicture}
+  \caption{Processus de nettoyage initial du jeu de données.}
+  \label{fig:workflow-nettoyage}
+\end{figure}
+
+Les valeurs manquantes sont initialement codées \texttt{-200}. Conformément aux bonnes pratiques, ce code a été remplacé par des valeurs \texttt{NaN} (Not a Number) dès le début du prétraitement, avant toute analyse statistique. Les horodatages réels s'étendent du 10 mars 2004 à 18h00 au 4 avril 2005 à 14h00.
+
+\subsection{Analyse des valeurs manquantes}
+Le tableau~\ref{tab:missing-values} présente le bilan des valeurs manquantes. Une distinction majeure apparaît : si le benzène (\texttt{C6H6}) ne présente que 3,91\% de valeurs manquantes, d'autres polluants sont beaucoup plus incomplets. Le \texttt{NMHC(GT)} est inexploitable avec 90,23\% de valeurs manquantes, tandis que le \texttt{CO}, les \texttt{NOx} et le \texttt{NO2} tournent autour de 17,5\% à 18\%.
+
+\begin{table}[H]
+  \centering
+  \caption{Bilan des valeurs manquantes après nettoyage initial (9\,357 observations).}
+  \label{tab:missing-values}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Valeurs manquantes} & \textbf{Taux} \\
+    \midrule
+    \texttt{CO(GT)} & 1\,683 & 17,99 \% \\
+    \texttt{NMHC(GT)} & 8\,443 & 90,23 \% \\
+    \texttt{C6H6(GT)} & 366 & 3,91 \% \\
+    \texttt{NOx(GT)} & 1\,639 & 17,52 \% \\
+    \texttt{NO2(GT)} & 1\,642 & 17,55 \% \\
+    \texttt{Capteurs (PT08.*)} & 366 & 3,91 \% \\
+    \texttt{Météo (T, RH, AH)} & 366 & 3,91 \% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La figure~\ref{fig:missing-monthly} illustre la répartition mensuelle de ces valeurs manquantes. On y observe que les lacunes ne sont pas uniformes tout au long de l'année, ce qui justifie une stratégie d'imputation prudente (par la médiane) qui sera ajustée \textbf{uniquement sur l'ensemble d'entraînement} pour éviter toute fuite de données.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/eda_missing_monthly.png}
+  \caption{Taux de valeurs manquantes par variable et par mois.}
+  \label{fig:missing-monthly}
+\end{figure}
+
+\subsection{Distribution de la cible (Benzène)}
+Sur les 8\,991 observations valides de la concentration de benzène, la moyenne s'établit à 10,08 \(\mu\)g/m\(^3\), avec un minimum de 0,10 \(\mu\)g/m\(^3\) et un maximum de 63,70 \(\mu\)g/m\(^3\). Les figures~\ref{fig:hist-polluants} et~\ref{fig:box-polluants} montrent la distribution de cette variable et des autres polluants. La forte asymétrie et la présence de valeurs extrêmes (pics de pollution) confirment la nécessité de disposer d'un modèle robuste, capable de s'adapter à des variations de concentration importantes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/eda_pollutants_histograms.png}
+  \caption{Histogrammes des distributions des variables de pollution.}
+  \label{fig:hist-polluants}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/eda_pollutants_boxplots.png}
+  \caption{Boîtes à moustaches (boxplots) des variables de pollution, illustrant les valeurs extrêmes.}
+  \label{fig:box-polluants}
+\end{figure}
+
+\subsection{Profils temporels}
+L'analyse temporelle met en évidence des dynamiques intéressantes (figures~\ref{fig:profil-horaire} et~\ref{fig:profil-mensuel}) :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+    \item \textbf{Profil horaire} : Les concentrations moyennes atteignent leur maximum en soirée, à 19h (par exemple, 17,74 \(\mu\)g/m\(^3\) pour le benzène et 364,00 ppb pour les NOx). Un second pic est observé entre 8h et 10h. Le minimum est atteint à 4h du matin. Ce profil est typique d'une zone influencée par le trafic routier.
+    \item \textbf{Profil mensuel} : Le mois d'août 2004 présente le minimum de concentration pour tous les polluants. En revanche, les pics ne surviennent pas au même moment selon le polluant (octobre pour le benzène, décembre pour le CO, novembre pour les NOx).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/eda_hourly_profiles.png}
+  \caption{Profils horaires moyens des polluants de référence.}
+  \label{fig:profil-horaire}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/eda_monthly_profiles.png}
+  \caption{Profils mensuels des polluants de référence (mars 2004 et avril 2005 sont partiels).}
+  \label{fig:profil-mensuel}
+\end{figure}
+
+Ces tendances doivent être interprétées avec prudence. D'une part, la période d'un peu plus d'un an ne permet pas d'établir une saisonnalité annuelle robuste. D'autre part, certaines moyennes horaires reposent sur très peu d'observations (par exemple, les moyennes de NOx et NO2 à 3h du matin ne sont calculées que sur 26 mesures disponibles).
+
+\subsection{Matrice de corrélation}
+La figure~\ref{fig:correlation} présente la matrice de corrélation de Pearson entre les variables. On y observe une très forte corrélation (proche de 0,98) entre le capteur \texttt{PT08.S2(NMHC)} et la concentration de benzène \texttt{C6H6(GT)}. Cette information est cruciale : pour éviter toute fuite de données (data leakage), ce capteur devra être exclu des variables d'entrée lors de la modélisation supervisée, car il contient déjà l'information de la cible.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/eda_correlation_heatmap.png}
+  \caption{Matrice de corrélation de Pearson entre les variables numériques.}
+  \label{fig:correlation}
+\end{figure}                                                                                                                                                                                                \chapter{Protocole expérimental et méthodologie}
+
+\section{Choix de la cible et préparation des variables}
+L'objectif de notre étude est d'estimer la concentration de benzène, représentée par la variable \texttt{C6H6(GT)}. Ce choix est motivé par deux raisons. D'une part, le benzène est un polluant hautement toxique pour la santé humaine. D'autre part, comme montré dans l'analyse exploratoire (section 3.2), cette variable présente un taux de valeurs manquantes très faible (3,91\%), garantissant un volume de données d'apprentissage suffisant.
+
+Le jeu de variables explicatives est composé de 10 variables :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item \textbf{4 réponses de capteurs} : \texttt{PT08.S1(CO)}, \texttt{PT08.S3(NOx)}, \texttt{PT08.S4(NO2)} et \texttt{PT08.S5(O3)}.
+  \item \textbf{3 variables météorologiques} : Température (\texttt{T}), Humidité relative (\texttt{RH}) et Humidité absolue (\texttt{AH}).
+  \item \textbf{3 variables temporelles} : L'heure (\texttt{Heure}), le jour de la semaine (\texttt{Jour\_num}) et le mois (\texttt{Mois}), extraites de la colonne \texttt{DateTime}.
+\end{itemize}
+
+\textbf{Prévention de la fuite de données.} Le capteur \texttt{PT08.S2(NMHC)} a été explicitement exclu des variables d'entrée. La matrice de corrélation (figure~\ref{fig:correlation}) a révélé une corrélation quasi parfaite (d'environ 0,98) entre ce capteur et la cible. L'utiliser reviendrait à donner la réponse au modèle, créant une fuite de données (data leakage) qui fausserait totalement l'évaluation. Pour la même raison, les autres variables de référence (\texttt{CO(GT)}, \texttt{NOx(GT)}, \texttt{NO2(GT)}, \texttt{NMHC(GT)}) ne sont pas utilisées en entrée.
+
+Le prétraitement est intégré dans un pipeline scikit-learn. L'imputation des valeurs manquantes (par la médiane) et la normalisation (StandardScaler, nécessaire pour les modèles sensibles aux échelles comme KNN et SVR) sont ajustées \textbf{exclusivement sur l'ensemble d'entraînement}, puis appliquées à la validation et au test.
+\newpage
+
+\section{Découpage chronologique sans fuite}
+Puisqu'il s'agit de données temporelles, un découpage aléatoire (train\_test\_split classique) serait une erreur méthodologique majeure : il permettrait au modèle d'apprendre le futur pour prédire le passé (fuite temporelle). 
+
+Nous avons donc opté pour un découpage strictement chronologique. Le jeu de données nettoyé est divisé en trois sous-ensembles contigus :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item \textbf{Train} : 6\,293 observations (pour l'apprentissage et le réglage des hyperparamètres).
+  \item \textbf{Validation} : 1\,348 observations (pour la sélection des modèles).
+ \item \textbf{Test} : 1\,350 observations (utilisé pour la comparaison finale ; une réutilisation a posteriori est signalée à la section~\ref{sec:ablation}).
+\end{itemize}
+
+Un contrôle automatique (assertion) a été implémenté dans le code pour garantir mathématiquement que la date maximale du train est antérieure à la date minimale de la validation, et ainsi de suite (figure~\ref{fig:split-chrono}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      boite/.style={draw=PrismBlue,fill=PrismPale,rounded corners=4pt,align=center,inner sep=7pt,font=\small,text=PrismNavy},
+      flux/.style={-{Latex[length=2mm]},draw=PrismTeal,line width=1pt}
+    ]
+    \draw[line width=3pt, PrismGray, -{Latex[length=3mm]}] (0,0) -- (12,0) node[below=2pt, font=\scriptsize] {Temps};
+    
+    \fill[PrismTeal!30] (0,0.2) rectangle (7.5,1.2);
+    \node[align=center, font=\small\bfseries, text=PrismNavy] at (3.75,0.7) {Train (6\,293 obs.)};
+    
+    \fill[PrismTeal!60] (7.5,0.2) rectangle (9.1,1.2);
+    \node[align=center, font=\scriptsize\bfseries, text=PrismNavy] at (8.3,0.7) {Validation\\1\,348};
+    
+    \fill[PrismBlue!60] (9.1,0.2) rectangle (11,1.2);
+    \node[align=center, font=\scriptsize\bfseries, text=white] at (10.05,0.7) {Test\\1\,350};
+    
+    \draw[decorate,decoration={brace,amplitude=5pt,mirror},PrismGray] (0,-0.2) -- (7.5,-0.2) node[midway,below=5pt,font=\scriptsize] {Ajustement des pipelines};
+    \draw[decorate,decoration={brace,amplitude=5pt},PrismGray] (7.5,1.4) -- (11,1.4) node[midway,above=5pt,font=\scriptsize] {Évaluation};
+  \end{tikzpicture}
+  \caption{Schéma du découpage chronologique Train / Validation / Test.}
+  \label{fig:split-chrono}
+\end{figure}
+
+\section{Méthodologie de l'apprentissage supervisé}
+\label{sec:methodo-supervise}
+Cette section décrit les deux baselines, les cinq modèles supervisés et le protocole de réglage. Tous les modèles estiment \texttt{C6H6(GT)} à partir des mêmes 10 variables et des mêmes partitions chronologiques (section~4.2).
+
+\subsection{Baselines et modèles}
+Deux baselines servent de points de comparaison :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Moyenne} : prédit toujours la moyenne du benzène sur le train.
+\item \textbf{Régression linéaire} : imputation par la médiane, standardisation, puis régression linéaire.
+\end{itemize}
+
+Cinq modèles sont comparés : \textbf{Decision Tree}, \textbf{KNN}, \textbf{SVR} (noyau RBF), \textbf{Random Forest} et \textbf{XGBoost}. Chacun est placé dans un pipeline scikit-learn (imputation par la médiane). KNN et SVR, sensibles aux échelles, ajoutent une standardisation. Les modèles à base d'arbres n'en ont pas besoin. Toutes les étapes de prétraitement sont ajustées sur le train uniquement.
+
+\subsection{Réglage des hyperparamètres}
+Les hyperparamètres sont choisis par \texttt{GridSearchCV} avec une validation croisée temporelle (\texttt{TimeSeriesSplit}, 5 plis) appliquée au \textbf{train uniquement} : chaque pli apprend sur le passé et valide sur la période qui suit. Le critère de sélection est la MAE. La graine aléatoire est fixée (\texttt{random\_state = 42}). Le tableau~\ref{tab:grilles} donne les grilles testées et les valeurs retenues.
+
+\begin{table}[H]
+\centering
+\caption{Grilles d'hyperparamètres et valeurs retenues.}
+\label{tab:grilles}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Modèle} & \textbf{Grille testée} & \textbf{Valeurs retenues} \\
+\midrule
+Decision Tree & \texttt{max\_depth} $\in$ \{3, 5, 8, 12, aucune\} ; \texttt{min\_samples\_leaf} $\in$ \{1, 5, 20, 50\} ; \texttt{min\_samples\_split} $\in$ \{2, 10, 30\} & 12 ; 5 ; 2 \\
+KNN & \texttt{n\_neighbors} $\in$ \{3, 5, 10, 20, 50\} ; \texttt{weights} $\in$ \{uniform, distance\} ; \texttt{p} $\in$ \{1, 2\} & 10 ; distance ; 1 \\
+SVR & \texttt{C} $\in$ \{1, 10, 100\} ; \texttt{epsilon} $\in$ \{0,1 ; 0,5 ; 1\} ; \texttt{gamma} $\in$ \{scale, 0,01 ; 0,1\} & 10 ; 0,5 ; 0,01 \\
+Random Forest & \texttt{n\_estimators} $\in$ \{100, 300\} ; \texttt{max\_depth} $\in$ \{10, 20, aucune\} ; \texttt{min\_samples\_leaf} $\in$ \{1, 5, 10\} ; \texttt{max\_features} $\in$ \{0,5 ; 1,0\} & 100 ; aucune ; 1 ; 0,5 \\
+XGBoost & \texttt{n\_estimators} $\in$ \{200, 500\} ; \texttt{max\_depth} $\in$ \{3, 5, 8\} ; \texttt{learning\_rate} $\in$ \{0,03 ; 0,1\} ; \texttt{subsample} $\in$ \{0,8 ; 1,0\} & 500 ; 3 ; 0,1 ; 1,0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Protocole d'évaluation}
+Les modèles sont évalués par la MAE, le RMSE et le coefficient de détermination $R^2$, auxquels s'ajoutent les temps d'entraînement et de prédiction. Les modèles sont comparés sur la validation, puis évalués sur le test pour la comparaison finale. Une évaluation complémentaire a posteriori, décrite à la section~\ref{sec:ablation}, a réutilisé le test sans aucun nouveau réglage.
+
+\section{Méthodologie du clustering (K-Means)}
+L'apprentissage non supervisé est mobilisé dans ce projet pour caractériser les régimes de pollution observés par la station. Contrairement aux modèles supervisés qui estiment une concentration cible, le clustering vise à partitionner les observations selon leur similarité intrinsèque. 
+
+\subsection{Variables et préparation}
+Pour garantir l'indépendance stricte de cette tâche vis-à-vis de l'apprentissage supervisé et éviter toute fuite d'information, la cible \texttt{C6H6(GT)} est totalement exclue de l'entraînement. Le K-Means est donc entraîné uniquement sur les trois polluants de référence mesurés par l'analyseur : \texttt{CO(GT)}, \texttt{NOx(GT)} et \texttt{NO2(GT)}. 
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      boite/.style={draw=PrismBlue,fill=PrismPale,rounded corners=4pt,align=center,inner sep=6pt,font=\scriptsize,text=PrismNavy},
+      flux/.style={-{Latex[length=2mm]},draw=PrismTeal,line width=1pt}
+    ]
+    \node[boite,text width=2.5cm] (input) at (-5.5,0) {Données brutes\\(Train)};
+    \node[boite,text width=2.5cm] (select) at (-2,0) {Sélection\\CO, NOx, NO2};
+    \node[boite,text width=2.5cm] (impute) at (1.5,0) {Imputation\\Médiane};
+    \node[boite,text width=2.5cm] (scale) at (5,0) {StandardScaler\\Normalisation};
+    
+    \draw[flux] (input) -- (select);
+    \draw[flux] (select) -- (impute);
+    \draw[flux] (impute) -- (scale);
+    
+    \node[draw=PrismNavy,fill=PrismTeal!20,rounded corners=4pt,align=center,inner sep=6pt,font=\scriptsize\bfseries,text=PrismNavy,text width=2.8cm] (kmeans) at (1.5,-2.2) {Entraînement K-Means\\(K=2)};
+    \draw[flux] (scale.south) -- ++(0,-0.35) -| (kmeans.north);
+    
+    \node[font=\scriptsize\color{PrismGray}] at (-2,-1.1) {Fit sur le train uniquement};
+  \end{tikzpicture}
+  \caption{Pipeline de préparation et d'entraînement du modèle K-Means.}
+  \label{fig:pipeline-kmeans}
+\end{figure}
+
+\subsection{Choix du nombre de clusters (K)}
+Pour déterminer le nombre optimal de groupes, plusieurs valeurs de K (de 2 à 10) ont été testées. Le choix de K a été guidé par l'analyse conjointe de l'inertie intra-classe (méthode du coude) et du score de silhouette. 
+Le K=2 a été retenu : il offre le meilleur compromis entre la séparation mathématique des groupes et une interprétation physique claire (un cluster pour la pollution faible, un pour la pollution élevée).
+
+\subsection{Métriques d'évaluation}
+Puisqu'il s'agit d'un apprentissage non supervisé, l'évaluation repose sur des métriques internes de qualité de partition. Le choix de ces métriques répond à des objectifs précis dans notre démarche :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+  \item \textbf{Silhouette et Davies-Bouldin} : utilisées pour justifier le choix de $K=2$ (un score de silhouette élevé et un indice de Davies-Bouldin faible confirment que les groupes sont bien séparés).
+  \item \textbf{Inertie} : utilisée via la méthode du coude pour observer la décroissance de la variance intra-classe.
+  \item \textbf{Indice de Rand Ajusté (ARI)} : utilisé pour tester la stabilité du modèle. En réentraînant K-Means avec plusieurs initialisations aléatoires, un ARI proche de 1 garantit que la partition trouvée n'est pas due au hasard.
+\end{itemize}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \chapter{Résultats et analyse}
+
+\section{Résultats des modèles supervisés}
+\label{sec:resultats-supervises}
+Cette section compare les deux baselines et les cinq modèles. Les hyperparamètres sont figés (section~\ref{sec:methodo-supervise}). Le test, couvrant février à avril 2005, n'est utilisé que pour la comparaison finale (hors l'ablation a posteriori de la section~\ref{sec:ablation}). Les variables sont celles décrites plus haut, sans \texttt{PT08.S2(NMHC)}.
+
+\subsection{Comparaison des modèles}
+Le tableau~\ref{tab:resultats-supervises} donne les métriques en validation et en test.
+
+\begin{table}[H]
+\centering
+\caption{MAE, RMSE (en $\mu$g/m$^3$) et $R^2$ en validation (V) et en test (T).}
+\label{tab:resultats-supervises}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Modèle} & \textbf{MAE V} & \textbf{MAE T} & \textbf{RMSE V} & \textbf{RMSE T} & \textbf{$R^2$ V} & \textbf{$R^2$ T} \\
+\midrule
+Baseline : moyenne & 6,08 & 5,86 & 7,24 & 6,81 & $-$0,063 & $-$0,259 \\
+Baseline : régression linéaire & 7,02 & 8,37 & 8,33 & 8,55 & $-$0,406 & $-$0,983 \\
+Decision Tree & 2,44 & 4,16 & 3,09 & 4,91 & 0,807 & 0,346 \\
+KNN & 1,63 & 1,81 & 2,28 & \textbf{2,24} & 0,895 & \textbf{0,864} \\
+SVR & 3,26 & 3,45 & 4,41 & 3,87 & 0,605 & 0,593 \\
+Random Forest & 2,19 & 3,71 & 2,87 & 4,26 & 0,833 & 0,509 \\
+XGBoost & 1,37 & \textbf{1,58} & 2,26 & 2,30 & 0,896 & 0,857 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sur le test, \textbf{KNN} ($R^2 = 0{,}864$, RMSE $= 2{,}24$) et \textbf{XGBoost} ($R^2 = 0{,}857$, MAE $= 1{,}58$) sont nettement les meilleurs et restent stables par rapport à la validation. SVR est stable mais moins précis ($R^2 = 0{,}59$). Le \textbf{Decision Tree} ($0{,}81 \to 0{,}35$) et le \textbf{Random Forest} ($0{,}83 \to 0{,}51$) se dégradent fortement entre validation et test. Les deux baselines sont nettement battues, et la régression linéaire fait pire que la moyenne ($R^2$ négatif).
+
+\subsection{Temps de calcul}
+Le tableau~\ref{tab:temps} donne les temps mesurés lors du réentraînement sur le train, puis de la prédiction sur le test.
+
+\begin{table}[H]
+\centering
+\caption{Temps d'entraînement et de prédiction (secondes).}
+\label{tab:temps}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Modèle} & \textbf{Entraînement} & \textbf{Prédiction} \\
+\midrule
+Decision Tree & 0,041 & 0,003 \\
+KNN & 0,019 & 0,101 \\
+SVR & 1,165 & 0,326 \\
+Random Forest & 0,363 & 0,044 \\
+XGBoost & 0,334 & 0,005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+XGBoost offre le meilleur compromis : la MAE la plus faible et une prédiction environ 20 fois plus rapide que celle de KNN (0,005 s contre 0,101 s), car KNN calcule les distances à tous les points du train à chaque prédiction. SVR est le plus coûteux.
+
+\subsection{Analyse des erreurs}
+\paragraph{Dérive entre le train et la validation.} La régression linéaire s'ajuste très bien au train ($R^2 = 0{,}96$) mais échoue en validation ($R^2 = -0{,}41$). Le train couvre mars à début décembre 2004, la validation décembre à février : la température (écart de $-1{,}63$ écart-type du train), \texttt{PT08.S4(NO2)} ($-1{,}46$) et l'humidité absolue ($-1{,}43$) changent fortement, et le benzène moyen baisse (10,8 contre 9,1). Une droite extrapole mal hors de la plage vue à l'entraînement.
+
+\paragraph{Sur-estimation sur le test.} Sur le test, les trois meilleurs candidats \emph{sur-estiment} le benzène : le biais moyen (réel $-$ prédit) vaut $-1{,}46$ pour XGBoost, $-1{,}05$ pour KNN et $-3{,}70$ pour le Random Forest. Pour ce dernier, le biais est presque égal à la MAE (3,71) : son erreur est essentiellement systématique. Le benzène moyen passe de 10,8 (train, maximum 63,7) à 7,7 (test, maximum 35,5). Les capteurs sortent peu de la plage du train (température : 3\,\% des observations, autres variables : moins de 2\,\%), mais 38,5\,\% du test porte un mois (février) jamais vu à l'entraînement.
+
+\paragraph{Par mois.} L'erreur de XGBoost et de KNN est stable sur les trois mois du test (MAE entre 1,5 et 2,0), alors que le Random Forest est moins bon chaque mois (MAE entre 3,1 et 4,0). Aucun mois isolé n'explique donc sa dégradation.
+
+\paragraph{Par heure.} Les erreurs sont maximales aux heures de pointe, de 8~h à 10~h (MAE de XGBoost entre 2,0 et 3,0, du Random Forest jusqu'à 5,4 à 9~h) puis, plus faiblement, vers 19--20~h, et minimales la nuit (environ 1,0 pour XGBoost entre 3~h et 5~h). Ce profil est cohérent avec un trafic routier variable, sans que cela soit démontré ici. Les plus grosses erreurs de XGBoost sont des pics : le 14 février à 11~h, le benzène réel est à 33,9 et le modèle prédit 14,8, tandis que le matin vers 9~h (par exemple le 9 mars) il sur-estime nettement (27,0 réel contre 44,4 prédit).
+
+Ces constats décrivent où les modèles se trompent, sans en établir la cause. L'analyse des erreurs selon les profils de pollution est détaillée à la section~\ref{sec:analyse-croisee}.
+
+\section{Résultats du clustering (K-Means)}
+Le modèle K-Means a été entraîné sur l'ensemble d'entraînement en utilisant les trois variables de pollution (\texttt{CO(GT)}, \texttt{NOx(GT)} et \texttt{NO2(GT)}). Le nombre de clusters retenu est $K=2$. 
+
+Le tableau~\ref{tab:kmeans-metrics} présente les métriques d'évaluation du modèle final. Le score de silhouette (0,574) indique une séparation nette entre les groupes, confirmée par un indice de Davies-Bouldin faible (0,811). La stabilité de la partition a été validée avec un indice de Rand Ajusté (ARI) moyen de 0,9997 sur cinq initialisations différentes, prouvant que le modèle converge systématiquement vers la même solution.
+
+\begin{table}[H]
+  \centering
+  \caption{Métriques d'évaluation du modèle K-Means final ($K=2$) sur le train.}
+  \label{tab:kmeans-metrics}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Métrique} & \textbf{Valeur} & \textbf{Interprétation} \\
+    \midrule
+    Silhouette & 0,574 & Bonne cohésion et séparation \\
+    Davies-Bouldin & 0,811 & Faible similarité inter-clusters \\
+    Inertie & 9\,420,87 & Variance intra-classe \\
+    Stabilité (ARI moyen) & 0,9997 & Partition très stable \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le tableau~\ref{tab:kmeans-profiles} décrit les profils moyens de chaque cluster sur l'ensemble d'entraînement. Le Cluster 0 regroupe les heures de \textbf{faible pollution} (faibles concentrations en CO, NOx et NO2), tandis que le Cluster 1 correspond aux situations de \textbf{pollution élevée}. À titre purement descriptif (car la cible n'a pas servi à l'entraînement), on observe a posteriori que la concentration moyenne de benzène est de 8,22 \(\mu\)g/m\(^3\) dans le Cluster 0, contre 20,65 \(\mu\)g/m\(^3\) dans le Cluster 1.
+
+\begin{table}[H]
+  \centering
+  \caption{Profils moyens des clusters sur l'ensemble d'entraînement.}
+  \label{tab:kmeans-profiles}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Cluster} & \textbf{CO(GT) (mg/m\(^3\))} & \textbf{NOx(GT) (ppb)} & \textbf{NO2(GT) (\(\mu\)g/m\(^3\))} \\
+    \midrule
+    Cluster 0 (faible) & 1,48 & 116,86 & 82,42 \\
+    Cluster 1 (élevée) & 4,00 & 429,07 & 146,21 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Analyse croisée : les erreurs par cluster}
+\label{sec:analyse-croisee}
+Pour répondre à la question de recherche, les étiquettes de cluster (attribuées sans la cible) ont été jointes \emph{a posteriori} aux prédictions du jeu de test. L'analyse porte sur 1\,350 observations, réparties en 759 observations dans le Cluster 0 et 591 dans le Cluster 1. Le tableau~\ref{tab:erreurs-clusters} présente les résultats obtenus avec le modèle XGBoost, qui est le modèle le plus performant en termes de MAE absolu (voir section 5.1). Le seuil de « grosse erreur » est fixé à 6,07, correspondant à l'écart-type de la cible sur le test.
+
+\begin{table}[H]
+  \centering
+  \caption{Analyse des erreurs du modèle XGBoost selon le profil de pollution.}
+  \label{tab:erreurs-clusters}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Indicateur} & \textbf{Cluster 0 (faible)} & \textbf{Cluster 1 (élevée)} \\
+    \midrule
+    MAE & 1,20 & 2,06 \\
+    Biais moyen (réel $-$ prédit) & $-$1,12 & $-$1,89 \\
+    Pourcentage de grosses erreurs & 0,13 \% & 6,09 \% \\
+    Erreur relative (MAE / moyenne) & 30,6 \% & 16,3 \% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+L'analyse de ces résultats révèle trois tendances majeures :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+    \item \textbf{Erreur absolue et grosses erreurs} : Les erreurs augmentent significativement dans le Cluster 1. Le MAE passe de 1,20 à 2,06, et la proportion de prédictions s'écartant de plus de 6,07 (grosses erreurs) explose, passant de 0,13\% à 6,09\%. Le modèle est donc beaucoup moins fiable lors des pics de pollution.
+    \item \textbf{Biais} : Le biais moyen est négatif dans les deux clusters, ce qui signifie que le modèle a tendance à \textbf{surestimer} les concentrations réelles. Cette surestimation est plus prononcée dans le Cluster 1 (\(-1,89\) contre \(-1,12\)).
+    \item \textbf{Erreur relative} : Paradoxalement, l'erreur relative (rapportée à la concentration moyenne du cluster) est plus élevée dans le Cluster 0 (30,6\% contre 16,3\%). Cela s'explique par le fait que les concentrations y sont très faibles : une petite erreur absolue représente une part importante de la valeur prédite.
+\end{itemize}
+
+\section{Expériences complémentaires et ablation}
+\label{sec:ablation}
+Deux expériences complémentaires examinent le rôle de variables d'entrée précises : \texttt{PT08.S2(NMHC)}, exclu dès le départ, puis \texttt{Mois}.
+
+\subsection{Exclusion de PT08.S2(NMHC) : une quasi-fuite}
+Lors d'un premier essai incluant \texttt{PT08.S2(NMHC)}, le Decision Tree atteignait en validation un $R^2$ de 0,9999 (MAE 0,014, RMSE 0,056) : un résultat trop bon pour être crédible. L'importance des variables de l'arbre est alors de 1,0 pour ce seul capteur et de 0 pour les autres, et le nuage de points entre ce capteur et le benzène suit une courbe presque parfaite. Ce capteur est donc quasiment une fonction de la cible, ce qui constitue une quasi-fuite. Sans lui, avec les mêmes hyperparamètres, le $R^2$ de l'arbre chute à 0,685 (MAE 2,61), et la régression linéaire passe de 0,68 à $-0{,}41$ en validation. Ces chiffres ont été obtenus en validation uniquement. Pour toute la comparaison principale, \texttt{PT08.S2(NMHC)} est donc exclu des entrées (section~4.1). Les performances sans lui, de l'ordre de 0,8 à 0,9 de $R^2$ en validation pour les meilleurs modèles, représentent la performance réelle des capteurs restants.
+
+\subsection{Retrait de la variable Mois}
+\paragraph{Hypothèse.} La variable \texttt{Mois} prend des valeurs jamais vues à l'entraînement (le train couvre mars à décembre, la validation et le test incluent janvier et février), et 38,5\,\% du test porte un mois absent du train. Nous avons supposé qu'elle pouvait nuire à la généralisation.
+
+\paragraph{Protocole.} Les cinq modèles sont réentraînés sur le train avec les mêmes hyperparamètres que dans la comparaison principale, avec et sans \texttt{Mois}, sans aucun nouveau réglage. La décision se prend d'abord sur la validation. Le test, déjà utilisé une fois pour la comparaison finale, est ensuite rapporté a posteriori pour les deux versions, à titre de confirmation seulement.
+
+\begin{table}[H]
+\centering
+\caption{Effet du retrait de \texttt{Mois} : $R^2$ en validation et en test, MAE en test.}
+\label{tab:ablation-mois}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{$R^2$ validation}} & \multicolumn{2}{c}{\textbf{$R^2$ test}} & \multicolumn{2}{c}{\textbf{MAE test}} \\
+\textbf{Modèle} & avec & sans & avec & sans & avec & sans \\
+\midrule
+Decision Tree & 0,807 & 0,709 & 0,346 & 0,364 & 4,16 & 3,89 \\
+KNN & 0,895 & 0,899 & 0,864 & 0,757 & 1,81 & 2,57 \\
+SVR & 0,605 & 0,932 & 0,593 & 0,790 & 3,45 & 2,50 \\
+Random Forest & 0,833 & 0,833 & 0,509 & 0,507 & 3,71 & 3,64 \\
+XGBoost & 0,896 & 0,830 & 0,857 & 0,584 & 1,58 & 3,18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Résultats.} L'effet dépend du modèle. Le retrait améliore nettement \textbf{SVR} (en test : $R^2$ de 0,593 à 0,790, MAE de 3,45 à 2,50), ce qui est cohérent avec la validation (0,605 à 0,932). Il n'a pas d'effet sur le Random Forest ($0{,}509 \to 0{,}507$) et très peu sur le Decision Tree ($0{,}346 \to 0{,}364$). En revanche, il \textbf{dégrade} KNN ($0{,}864 \to 0{,}757$) et surtout XGBoost ($0{,}857 \to 0{,}584$) sur le test, alors que la validation laissait croire à un effet neutre pour KNN. L'hypothèse de départ n'est donc confirmée que pour SVR. Pour KNN et XGBoost, \texttt{Mois} semble servir de repère de saison utile : deux des trois mois du test (mars, avril) figurent au train, mais d'une autre année. Enfin, \texttt{Mois} n'explique pas à lui seul la dégradation du Random Forest sur le test. Le classement principal (KNN et XGBoost avec \texttt{Mois}) reste inchangé.
+
+\paragraph{Prudence.} Le test ayant servi deux fois, ces résultats sont rapportés a posteriori et ne constituent pas une évaluation indépendante. Avec une seule année de données, on ne peut pas distinguer un véritable effet saisonnier d'une simple mémorisation du calendrier.
+
+\section{Discussion et limites}
+\label{sec:discussion}
+\subsection{Réponse à la question de recherche}
+La question posée était : dans quelles situations de pollution peut-on se fier aux estimations faites à partir de capteurs à bas coût ? Les résultats appellent une réponse nuancée, qui dépend de la façon de mesurer l'erreur.
+
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{En erreur absolue}, les estimations sont moins fiables lors des épisodes de pollution élevée (cluster 1, benzène moyen de 12,6 $\mu$g/m$^3$ sur le test contre 3,9 dans le cluster 0). Pour quatre modèles sur cinq, la MAE et surtout la part de grosses erreurs (supérieures à 6,07) y sont plus élevées : de 0,1\,\% à 6,1\,\% pour XGBoost, de 0,8\,\% à 21,7\,\% pour le Random Forest. KNN est le plus homogène (MAE de 1,75 contre 1,89).
+\item \textbf{En erreur relative}, c'est l'inverse : rapportée au benzène moyen du cluster, l'erreur est plus forte quand l'air est peu pollué, pour tous les modèles (XGBoost 30,6\,\% contre 16,3\,\%, KNN 44,5\,\% contre 15,0\,\%, Random Forest 78,2\,\% contre 36,0\,\%).
+\item \textbf{En sens de l'erreur}, le Decision Tree, le Random Forest, XGBoost et KNN sur-estiment le benzène, tandis que SVR le sous-estime systématiquement.
+\end{itemize}
+
+En pratique, les meilleurs modèles (KNN et XGBoost) fournissent des estimations utilisables dans les deux situations, avec une erreur moyenne de l'ordre de 1,5 à 2 $\mu$g/m$^3$ sur le test. Il faut toutefois être prudent lors des pics, où les écarts importants se concentrent. Les clusters aident ainsi à situer \emph{où} les modèles échouent, mais ils restent descriptifs et ne prouvent aucune causalité.
+
+\subsection{Ce que le projet apporte}
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Une comparaison équitable} de cinq modèles sur les mêmes partitions chronologiques, avec réglage temporel sur le train uniquement et deux baselines.
+\item \textbf{La détection d'une quasi-fuite} : \texttt{PT08.S2(NMHC)} permettait un $R^2$ de 0,9999 qui ne reflétait aucune performance réelle ; sans lui, la performance est de l'ordre de 0,86 sur le test pour les meilleurs modèles.
+\item \textbf{Un clustering utilisé comme outil de diagnostic}, et non comme fin en soi, pour analyser a posteriori la distribution des erreurs.
+\item \textbf{Une ablation honnête} : retirer \texttt{Mois} ne constitue pas une amélioration générale, puisque l'effet dépend du modèle.
+\end{itemize}
+
+\subsection{Limites}
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Une seule année et une seule station.} Les résultats ne se généralisent pas à d'autres lieux, et l'on ne peut pas séparer un effet saisonnier d'une mémorisation du calendrier. La dérive des capteurs (section~\ref{sec:resultats-supervises}) est un problème connu de ce type de données.
+\item \textbf{Un test utilisé deux fois.} Il a servi à l'évaluation finale puis, a posteriori, à l'ablation de \texttt{Mois}, sans aucun nouveau réglage. Les hyperparamètres ont été choisis avec \texttt{Mois} dans les entrées, ce qui peut avantager les modèles qui l'exploitent. Les résultats de l'ablation ne sont donc pas une évaluation indépendante.
+\item \textbf{Des clusters non disponibles en usage réel.} Le K-Means s'appuie sur CO(GT), NOx(GT) et NO2(GT), mesurés par l'analyseur de référence, que l'on cherche justement à remplacer. Le cluster d'une situation n'est donc connu qu'a posteriori, ce qui limite l'usage des profils à un diagnostic et non à un indicateur de confiance en temps réel.
+\item \textbf{K = 2 reste grossier.} Il sépare pollution faible et élevée, mais ne distingue pas de situations plus fines. Les moyennes de benzène des clusters diffèrent entre le train (8,22 et 20,65 $\mu$g/m$^3$) et le test (3,9 et 12,6), reflet de la baisse générale de pollution entre les deux périodes.
+\item \textbf{Estimation à l'heure courante.} Nous estimons la concentration à l'heure $t$ à partir des capteurs à l'heure $t$ ; il ne s'agit pas de prévision à l'heure suivante.
+\item \textbf{Cause non établie.} La dégradation du Random Forest et du Decision Tree sur le test reste inexpliquée : le biais systématique, la dérive saisonnière et \texttt{Mois} sont des pistes, sans qu'aucune soit démontrée.
+\end{itemize}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \section{Démonstration et reproductibilité}
+Le code source est publié sur Git : \url{https://github.com/onsaissa4/projet-air-quality}.
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Installation} : cloner le dépôt, créer un environnement virtuel, installer les dépendances (\texttt{pip install -r requirements.txt}), puis télécharger le jeu de données UCI, non versionné, avec \texttt{python scripts/download\_data.py}.
+\item \textbf{Ordre d'exécution} : notebook 01 (préparation et découpage), 02 (K-Means), 03 (modèles supervisés), 04 (comparaison, analyse des erreurs, ablation, démonstration).
+\item \textbf{Paramètres} : graine aléatoire 42, partitions chronologiques de la section~4.2, hyperparamètres du tableau~\ref{tab:grilles}.
+\item \textbf{Démonstration} : à la fin du notebook 04, des curseurs interactifs permettent de saisir de nouvelles mesures (capteurs, météo, heure, jour, mois) ; XGBoost et KNN estiment alors le benzène. Une vidéo de cette démonstration est jointe au rendu.
+\end{itemize}      \chapter{Conclusion et perspectives}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \section{Synthèse}
+Ce projet cherchait à savoir dans quelles situations de pollution on peut se fier à des capteurs à bas coût pour estimer le benzène. Sur le jeu UCI Air Quality, nous avons comparé deux baselines et cinq modèles de régression (Decision Tree, KNN, SVR, Random Forest, XGBoost) sur un découpage strictement chronologique, avec un réglage temporel sur le train uniquement, puis utilisé un K-Means ($K=2$, appris sans la cible) pour analyser les erreurs.
+
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Meilleurs modèles.} KNN ($R^2 = 0{,}864$) et XGBoost ($R^2 = 0{,}857$, MAE $= 1{,}58$) dominent sur le test ; XGBoost prédit environ 20 fois plus vite que KNN. Le Decision Tree et le Random Forest se dégradent fortement entre validation et test.
+\item \textbf{Quasi-fuite.} \texttt{PT08.S2(NMHC)} est quasi identique à la cible ($R^2 = 0{,}9999$ avec lui, environ 0,69 sans) ; il est exclu de la comparaison principale.
+\item \textbf{Où se trompent les modèles.} Les grosses erreurs absolues se concentrent dans les épisodes de forte pollution, mais l'erreur relative est plus élevée quand l'air est peu pollué. Les modèles sur-estiment globalement le benzène sur le test.
+\item \textbf{Ablation de \texttt{Mois}.} L'effet dépend du modèle : bénéfique pour SVR, défavorable pour KNN et XGBoost, neutre pour les arbres seuls.
+\end{itemize}
+
+\section{Limites principales}
+Une seule station et une seule année de données, un test utilisé deux fois (évaluation finale puis ablation a posteriori), des clusters construits à partir de mesures de l'analyseur de référence, donc connus seulement a posteriori, et une cause non établie pour l'effondrement du Random Forest et du Decision Tree (section~\ref{sec:discussion}).
+
+\section{Perspectives}
+Les pistes suivantes n'ont pas été testées dans ce projet :
+\begin{itemize}[leftmargin=*,label=\textcolor{PrismTeal}{\textbullet},itemsep=0.1em,topsep=0.2em]
+\item \textbf{Plus de données} : plusieurs années et plusieurs stations, pour séparer saisonnalité et mémorisation du calendrier et tester la généralisation à d'autres lieux.
+\item \textbf{Réglage sans \texttt{Mois}} ou encodage cyclique du mois, avec une validation adaptée à la saison.
+\item \textbf{Prévision à l'heure suivante}, par comparaison avec l'estimation à l'heure courante étudiée ici.
+\item \textbf{Un indicateur de confiance utilisable en pratique}, fondé sur des profils construits uniquement à partir des capteurs à bas coût et non de l'analyseur de référence.
+\item \textbf{Recalibration régulière} pour compenser la dérive des capteurs.
+\end{itemize}
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \begin{thebibliography}{13}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \setlength{\itemsep}{0.35em}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \bibitem{ref1} S. Vito, « Air Quality », UCI Machine Learning Repository, 2008. doi: 10.24432/C59K5F.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \bibitem{ref2} S. De Vito, E. Massera, M. Piga, L. Martinotto, G. Di Francia, « On field calibration of an electronic nose for benzene estimation in an urban pollution monitoring scenario », Sensors and Actuators B: Chemical, vol. 129, n° 2, pp. 750--757, 2008. doi: 10.1016/j.snb.2007.09.060.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \bibitem{ref3} S. De Vito, M. Piga, L. Martinotto, G. Di Francia, « CO, NO2 and NOx urban pollution monitoring with on-field calibrated electronic nose by automatic bayesian regularization », Sensors and Actuators B: Chemical, vol. 143, n° 1, pp. 182--191, 2009. doi: 10.1016/j.snb.2009.08.041.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \bibitem{ref4} S. De Vito, E. Esposito, M. Salvato, O. Popoola, F. Formisano, R. Jones, G. Di Francia, « Calibrating chemical multisensory devices for real world applications: An in-depth comparison of quantitative machine learning approaches », arXiv:1708.09175, 2017.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \bibitem{ref5} F. Concas, J. Mineraud, E. Lagerspetz, S. Varjonen, X. Liu, K. Puolamäki, P. Nurmi, S. Tarkoma, « Low-cost outdoor air quality monitoring and sensor calibration: A survey and critical analysis », arXiv:1912.06384, 2021.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \bibitem{ref6} M. Méndez, M. G. Merayo, M. Núñez, « Machine learning algorithms to forecast air quality: a survey », Artificial Intelligence Review, 2023. doi: 10.1007/s10462-023-10424-4.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \bibitem{ref7} M. Karmoude et al., « Machine learning for air quality prediction and data analysis: Review on recent advancements, challenges, and outlooks », Science of the Total Environment, vol. 1002, art. 180593, 2025.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \bibitem{ref8} I. E. Agbehadji, I. C. Obagbuwa, « Systematic review of machine learning and deep learning techniques for spatiotemporal air quality prediction », Atmosphere, vol. 15, n° 11, art. 1352, 2024.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \bibitem{ref9} R. Sang, W. Kang, Y. Huang, H. Li, « Cross-variable coupling and period-adaptive learning for interpretable atmospheric pollution forecasting in sustainable environmental management », Sustainability, vol. 18, n° 14, art. 7300, 2026. doi: 10.3390/su18147300.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \bibitem{ref10} E. Austin, B. Coull, D. Thomas, P. Koutrakis, « A framework for identifying distinct multipollutant profiles in air pollution data », Environment International, vol. 45, pp. 112--121, 2012. doi: 10.1016/j.envint.2012.04.003.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \bibitem{ref11} S. H. Mohd Shafie, N. A. F. Kamarul Zaman, « Regional spatiotemporal variability of multi-pollutant ambient air quality across major regions of Malaysia », Journal of Advanced Geospatial Science and Technology, vol. 6, n° 2, pp. 192--221, 2026. \url{https://jagst.utm.my/index.php/jagst/article/view/131}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \bibitem{ref12} A. Poositaporn, H. Jung, « Clustering-based pattern prediction framework for air pollution prediction », Proc. 10th Int. Conf. Internet of Things, Big Data and Security (IoTBDS), SciTePress, pp. 428--435, 2025. doi: 10.5220/0013474300003944.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \bibitem{ref13} B. A. Macías-Hernández, E. Tello-Leal, J. M. Jaramillo-Perez, R. Ventura-Houle, « An unsupervised machine learning approach for indoor air pollution analysis », Environmental Science: Atmospheres, vol. 5, pp. 1144--1157, 2025. doi: 10.1039/D5EA00051C.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \end{thebibliography}
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \end{document}
